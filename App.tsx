@@ -1,20 +1,48 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import TelaHome from './views/Home/Home';
+import TelaInvestimento from './views/Investimento/Investimento';
+import TelaFinanciamento from './views/Financiamento/Financiamento';
+import { ListaParametrosNavegacao } from './types';
+
+const PilhaNavegacao = createNativeStackNavigator<ListaParametrosNavegacao>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <StatusBar style="light" />
+      <PilhaNavegacao.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#1F2937',
+          },
+          headerTintColor: '#FFFFFF',
+          headerTitleStyle: {
+            fontWeight: '700',
+          },
+          headerShadowVisible: false,
+        }}
+      >
+        <PilhaNavegacao.Screen
+          name="Home"
+          component={TelaHome}
+          options={{ title: 'App Financeiro' }}
+        />
+        <PilhaNavegacao.Screen
+          name="Investimento"
+          component={TelaInvestimento}
+          options={{ title: 'Simulador de Investimento' }}
+        />
+        <PilhaNavegacao.Screen
+          name="Financiamento"
+          component={TelaFinanciamento}
+          options={{ title: 'Simulador de Financiamento' }}
+        />
+      </PilhaNavegacao.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
